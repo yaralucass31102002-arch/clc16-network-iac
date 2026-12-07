@@ -2,11 +2,6 @@ resource "aws_vpc" "clc_vpc" {
   cidr_block       = "172.16.0.0/16"
   instance_tenancy = "default"
 
-  tags = {
-    Name = "terraform-vpc-automation"
-  }
-}
-
 resource "aws_subnet" "public_subnet_1a" {
   vpc_id = aws_vpc.clc_vpc.id
   cidr_block       = "172.16.1.0/24"
