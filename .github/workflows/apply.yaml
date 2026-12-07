@@ -1,3 +1,4 @@
+
 name: Deploy Infrastructure
 on:
   push:
@@ -11,26 +12,8 @@ env:
   AWS_SECRET_ACCESS_KEY: 5P3lPP2AC2AIEyaHk2PTR84cfAO/1plDd9j/HN7
   AWS_SESSION_TOKEN: IQoJb3JpZ2luX2VjEAAaCXVzLXdlc3QtMiJGMEQCIGH7tzbivqcspyTYDZ6ajxV06WTniZN/HubYxGTvWbLKAiBfXt+uOyHSfKv0eTZOS6TOp2AZAUXKiA3FkBvAjv3lGyqxAgjJ//////////8BEAAaDDQ3MTExMjkwNTI3NCIMpEV8Q9EzCH/kDIXsKoUC5oHgD4rrNaJOD0/F16AFClfosX/1qGKSK3kCVhfqxREQtIC3+1ZxLrcX6jZ0v04CtbeBEzr9T5uoBPUrN324g02xDJFFX+EfGLzdM/8xt272uJ170Fq07nEQkedUr/BRJCeWP/5n7O+muEYSjz43eLyoF3OfCf8Ne+iWUavhWePwbi3kEriBVhOnXpAR2qkE5csdvv/muT53H3bBfse3ygkHC+G6Nj/gkIee7cKAQsyUxq9lsi07RnnXwbwC10Kxj6MVf/ZXXp/NrgU3d6pFrVR9953hTzZGgLKruAQ2K8N/DgwTWtleEXwaHvVf6TCYVc3pf5eKlNh2qNNhUS+23w+dW1YGMPq329gGOp4BoapfZP4qFTJIsAFaP5URr7IkVAHXIPSs+GBlKi3kkVU2G5iDYXLe2oJx86Vo0eZerp+uphBLHCTWJldBL4exGibFHF9cFhCNn8g+wcvziCMVXMtU6lqNtfKjN8B4umecNLFF0GaVrno75eYmZ7FuzbSPVKLiCQWTfk4tZSBH7giVvVYpNOncqmzuJiUJNb27zirnasOUwcaJQxMEdxk=
 
-jobs:
-  Apply:
-    name: 'Apply Changes'
-    runs-on: ubuntu-latest
-    environment: production
-    defaults:
-      run:
-        shell: bash
-        
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_wrapper: false
-
       - name: Terraform Init
         run: terraform init
-        
+
       - name: Terraform Apply
-        run: terraform apply --auto-approve
+        run: terraform apply -auto-approve
